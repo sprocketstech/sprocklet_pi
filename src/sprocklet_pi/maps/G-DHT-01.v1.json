@@ -1,0 +1,77 @@
+{
+    "id": 56837,
+    "version": 1,
+    "registers": [
+        {
+            "name": "sensor_type",
+            "number": 5,"size": 1,
+            "readonly": false,
+            "description": "The sensor that is connected",
+            "values": {
+                "0": "DHT22 or AM2302",
+                "1": "DHT11"
+            }
+        },
+        {
+            "name": "interval",
+            "number": 6,"size": 1,
+            "readonly": false,
+            "description": "Seconds between readings",
+            "value_range": {
+                "min": 2,
+                "max": 255
+            }
+        },
+        {
+            "name": "status",
+            "number": 7,"size": 1,
+            "readonly": true,
+            "description": "Result of the last readings; an error is only shown after 3 failures in a row",
+            "values": {
+                "0": "No reading yet",
+                "1": "Temperature and humidity are valid",
+                "2": "The sensor doesn't answer",
+                "3": "The sensor's data is wrong; check sensorType"
+            }
+        },
+        {
+            "name": "read_count",
+            "number": 8,"size": 1,
+            "readonly": true,
+            "description": "Goes up with every good reading; wraps from 255 to 0",
+            "value_any": true
+        },
+        {
+            "name": "temperature",
+            "number": 9,"size": 2,
+            "signed": true,
+            "readonly": true,
+            "description": "Last good temperature in 0.1 degrees Celsius",
+            "value_any": true
+        },
+        {
+            "name": "humidity",
+            "number": 11,"size": 2,
+            "readonly": true,
+            "description": "Last good relative humidity in 0.1 %",
+            "value_any": true
+        },
+        {
+            "name": "device_id",
+            "number": 0,
+            "size": 2,
+            "readonly": true,
+            "description": "the ID of the device type",
+            "value_any": true
+        },
+        {
+            "name": "device_version",
+            "number": 2,
+            "size": 2,
+            "readonly": true,
+            "description": "the version of the device's firmware",
+            "value_any": true
+        }
+    ]
+}
+

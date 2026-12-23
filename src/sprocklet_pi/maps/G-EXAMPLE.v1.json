@@ -1,0 +1,30 @@
+{
+    "id": 48879,
+    "version": 1,
+    "registers": [
+        {
+            "name": "tie",
+            "number": 5,"size": 1,
+            "readonly": false,
+            "description": "Example PB3 pull-up sense",
+            "value_any": true
+        },
+        {
+            "name": "device_id",
+            "number": 0,
+            "size": 2,
+            "readonly": true,
+            "description": "the ID of the device type",
+            "value_any": true
+        },
+        {
+            "name": "device_version",
+            "number": 2,
+            "size": 2,
+            "readonly": true,
+            "description": "the version of the device's firmware",
+            "value_any": true
+        }
+    ]
+}
+

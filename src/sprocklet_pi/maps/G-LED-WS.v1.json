@@ -1,0 +1,163 @@
+{
+    "id": 56834,
+    "version": 1,
+    "registers": [
+        {
+            "name": "sw_action",
+            "number": 5,"size": 1,
+            "readonly": false,
+            "description": "The action to take when the switch is pressed",
+            "values": {
+                "0": "No action",
+                "1": "Toggle the LED",
+                "2": "Turn the LED off",
+                "3": "Turn the LED on"
+            }
+        },
+        {
+            "name": "sw_type",
+            "number": 6,"size": 1,
+            "readonly": false,
+            "description": "The type of switch attached",
+            "values": {
+                "0": "No switch attached",
+                "1": "A momentary switch is attached",
+                "2": "A toggle switch is attached"
+            }
+        },
+        {
+            "name": "age",
+            "number": 7,"size": 2,
+            "readonly": false,
+            "description": "The time to hold the switch's state (in ms)",
+            "value_any": true
+        },
+        {
+            "name": "sw_state",
+            "number": 9,"size": 1,
+            "readonly": true,
+            "description": "The state of the switch if a toggle switch",
+            "value_any": true
+        },
+        {
+            "name": "sw_click_count",
+            "number": 10,"size": 1,
+            "readonly": true,
+            "description": "The number of clicks if a momentary switch",
+            "value_any": true
+        },
+        {
+            "name": "sw_press_dur",
+            "number": 11,"size": 4,
+            "readonly": true,
+            "description": "The length of the press if a momentary switch (in ms)",
+            "value_any": true
+        },
+        {
+            "name": "num_leds",
+            "number": 15,"size": 1,
+            "readonly": false,
+            "description": "The number of LEDs in the strip (up to 70 with 3 channels, 50 with 4)",
+            "value_range": {
+                "min": 1,
+                "max": 70
+            }
+        },
+        {
+            "name": "led_type",
+            "number": 16,"size": 1,
+            "readonly": false,
+            "description": "Channels per LED; set it before writing any colour",
+            "values": {
+                "0": "3 channels per LED (RGB strips)",
+                "1": "4 channels per LED (RGBW strips)"
+            }
+        },
+        {
+            "name": "led_state",
+            "number": 17,"size": 1,
+            "readonly": false,
+            "description": "The state of the LEDs",
+            "values": {
+                "0": "All LEDs off",
+                "1": "All LEDs on"
+            }
+        },
+        {
+            "name": "global_brightness",
+            "number": 18,"size": 1,
+            "readonly": false,
+            "description": "Set the brightness of all LEDs (0=off, 255=full bright)",
+            "value_any": true
+        },
+        {
+            "name": "global_channel_1",
+            "number": 19,"size": 1,
+            "readonly": false,
+            "description": "Value for all LEDs of the first channel the strip expects (green on a GRB strip)",
+            "value_any": true
+        },
+        {
+            "name": "global_channel_2",
+            "number": 20,"size": 1,
+            "readonly": false,
+            "description": "Value for all LEDs of the second channel the strip expects (red on a GRB strip)",
+            "value_any": true
+        },
+        {
+            "name": "global_channel_3",
+            "number": 21,"size": 1,
+            "readonly": false,
+            "description": "Value for all LEDs of the third channel the strip expects (blue on a GRB strip)",
+            "value_any": true
+        },
+        {
+            "name": "global_channel_4",
+            "number": 22,"size": 1,
+            "readonly": false,
+            "description": "Value for all LEDs of the fourth channel the strip expects; ignored with 3 channels",
+            "value_any": true
+        },
+        {
+            "name": "power_limit",
+            "number": 23,"size": 2,
+            "readonly": false,
+            "description": "Strip current budget in mA; the cog scales LED values down to stay under it (capped at 1800). 65535 = no limit, only for a strip with its own power supply",
+            "value_range": {
+                "min": 0,
+                "max": 65535
+            }
+        },
+        {
+            "name": "power_estimate",
+            "number": 25,"size": 2,
+            "readonly": true,
+            "description": "Estimated strip current in mA for the frame being displayed, after limiting",
+            "value_any": true
+        },
+        {
+            "name": "pixel_start",
+            "number": 40,"size": 1,
+            "readonly": false,
+            "description": "Start of the per-LED channel bytes, in the order the strip expects (3 or 4 bytes per LED)",
+            "value_any": true
+        },
+        {
+            "name": "device_id",
+            "number": 0,
+            "size": 2,
+            "readonly": true,
+            "description": "the ID of the device type",
+            "value_any": true
+        },
+        {
+            "name": "device_version",
+            "number": 2,
+            "size": 2,
+            "readonly": true,
+            "description": "the version of the device's firmware",
+            "value_any": true
+        }
+    ]
+}
+

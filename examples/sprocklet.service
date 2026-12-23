@@ -1,0 +1,15 @@
+# Copy to /etc/systemd/system/sprocklet.service, adjust User and paths, then:
+#   sudo systemctl daemon-reload && sudo systemctl enable --now sprocklet
+# Logs: journalctl -u sprocklet -f
+[Unit]
+Description=Sprocklets chain (C-RPI-01)
+After=multi-user.target
+
+[Service]
+User=pi
+ExecStart=/home/pi/sprocklet/bin/sprocklet run /home/pi/chain.yaml
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

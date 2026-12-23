@@ -1,0 +1,105 @@
+{
+    "id": 57005,
+    "version": 1,
+    "registers": [
+        {
+            "name": "led_state",
+            "number": 5,"size": 1,
+            "readonly": false,
+            "description": "The state of the LED",
+            "values": {
+                "0": "LED off",
+                "1": "LED on"
+            }
+        },
+        {
+            "name": "effect",
+            "number": 6,"size": 1,
+            "readonly": false,
+            "description": "The effect to run for the LED",
+            "values": {
+                "0": "Constant brightness",
+                "1": "A slow blink",
+                "2": "A fast blink",
+                "3": "A breathe effect",
+                "4": "A candle effect",
+                "5": "A twinkle/sparkle effect"
+            }
+        },
+        {
+            "name": "brightness",
+            "number": 7,"size": 1,
+            "readonly": false,
+            "description": "The brightness of the LED (0=off, 255=full bright)",
+            "value_any": true
+        },
+        {
+            "name": "sw_action",
+            "number": 8,"size": 1,
+            "readonly": false,
+            "description": "The action to take when the switch is pressed",
+            "values": {
+                "0": "No action",
+                "1": "Toggle the LED",
+                "2": "Turn the LED off",
+                "3": "Turn the LED on"
+            }
+        },
+        {
+            "name": "sw_type",
+            "number": 9,"size": 1,
+            "readonly": false,
+            "description": "The type of switch attached",
+            "values": {
+                "0": "No switch attached",
+                "1": "A momentary switch is attached",
+                "2": "A toggle switch is attached"
+            }
+        },
+        {
+            "name": "age",
+            "number": 10,"size": 2,
+            "readonly": false,
+            "description": "The time to hold the switch's state (in ms)",
+            "value_any": true
+        },
+        {
+            "name": "sw_state",
+            "number": 12,"size": 1,
+            "readonly": true,
+            "description": "The state of the switch if a toggle switch",
+            "value_any": true
+        },
+        {
+            "name": "sw_click_count",
+            "number": 13,"size": 1,
+            "readonly": true,
+            "description": "The number of clicks if a momentary switch",
+            "value_any": true
+        },
+        {
+            "name": "sw_press_dur",
+            "number": 14,"size": 4,
+            "readonly": true,
+            "description": "The length of the press if a momentary switch (in ms)",
+            "value_any": true
+        },
+        {
+            "name": "device_id",
+            "number": 0,
+            "size": 2,
+            "readonly": true,
+            "description": "the ID of the device type",
+            "value_any": true
+        },
+        {
+            "name": "device_version",
+            "number": 2,
+            "size": 2,
+            "readonly": true,
+            "description": "the version of the device's firmware",
+            "value_any": true
+        }
+    ]
+}
+

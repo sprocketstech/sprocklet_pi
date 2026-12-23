@@ -1,0 +1,13 @@
+# sprocklet run examples/chain.yaml
+bus: 1
+cpgm: GPIO4
+reset_threshold: 3
+cogs:                   # plug order: the first is plugged into C-RPI-01
+  - board: G-LED-5V
+    name: porch
+    settings:
+      led_state: 1
+      brightness: 200
+      effect: A breathe effect
+      sw_type: A momentary switch is attached
+      sw_action: Toggle the LED

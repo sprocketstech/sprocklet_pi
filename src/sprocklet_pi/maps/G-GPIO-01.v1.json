@@ -1,0 +1,107 @@
+{
+    "id": 56836,
+    "version": 1,
+    "registers": [
+        {
+            "name": "io1_output",
+            "number": 5,"size": 1,
+            "readonly": false,
+            "description": "IO1 output: 0=low, anything else=high; in PWM mode the duty cycle (0=off, 255=fully on)",
+            "value_any": true
+        },
+        {
+            "name": "io2_output",
+            "number": 6,"size": 1,
+            "readonly": false,
+            "description": "IO2 output: 0=low, anything else=high",
+            "value_any": true
+        },
+        {
+            "name": "io1_mode",
+            "number": 7,"size": 1,
+            "readonly": false,
+            "description": "What IO1 does",
+            "values": {
+                "0": "Not driven, no pull-up",
+                "1": "Digital input, no pull-up",
+                "2": "Digital input with the internal pull-up",
+                "3": "Digital output",
+                "4": "Analog input",
+                "5": "PWM output, IO1 only (IO2 treats it as off)"
+            }
+        },
+        {
+            "name": "io2_mode",
+            "number": 8,"size": 1,
+            "readonly": false,
+            "description": "What IO2 does",
+            "values": {
+                "0": "Not driven, no pull-up",
+                "1": "Digital input, no pull-up",
+                "2": "Digital input with the internal pull-up",
+                "3": "Digital output",
+                "4": "Analog input",
+                "5": "PWM output, IO1 only (IO2 treats it as off)"
+            }
+        },
+        {
+            "name": "io1_state",
+            "number": 9,"size": 1,
+            "readonly": true,
+            "description": "Debounced level of IO1 in the digital input modes, otherwise 0",
+            "value_any": true
+        },
+        {
+            "name": "io2_state",
+            "number": 10,"size": 1,
+            "readonly": true,
+            "description": "Debounced level of IO2 in the digital input modes, otherwise 0",
+            "value_any": true
+        },
+        {
+            "name": "io1_count",
+            "number": 11,"size": 1,
+            "readonly": true,
+            "description": "Level changes of io1State since the mode was set; wraps from 255 to 0",
+            "value_any": true
+        },
+        {
+            "name": "io2_count",
+            "number": 12,"size": 1,
+            "readonly": true,
+            "description": "Level changes of io2State since the mode was set; wraps from 255 to 0",
+            "value_any": true
+        },
+        {
+            "name": "io1_analog",
+            "number": 13,"size": 2,
+            "readonly": true,
+            "description": "IO1 voltage in analog mode, 0-1023 relative to +3V3, otherwise 0",
+            "value_any": true
+        },
+        {
+            "name": "io2_analog",
+            "number": 15,"size": 2,
+            "readonly": true,
+            "description": "IO2 voltage in analog mode, 0-1023 relative to +3V3, otherwise 0",
+            "value_any": true
+        },
+        {
+            "name": "device_id",
+            "number": 0,
+            "size": 2,
+            "readonly": true,
+            "description": "the ID of the device type",
+            "value_any": true
+        },
+        {
+            "name": "device_version",
+            "number": 2,
+            "size": 2,
+            "readonly": true,
+            "description": "the version of the device's firmware",
+            "value_any": true
+        }
+    ]
+}
+
