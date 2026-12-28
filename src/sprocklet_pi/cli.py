@@ -126,8 +126,8 @@ def cmd_maps(args) -> int:
             print("%s v%d (device 0x%04x)" % (board, version, rmap.device_id))
             if args.board:
                 for r in sorted(rmap.registers.values(), key=lambda r: r.number):
-                    flags = "ro" if r.readonly else "rw"
-                    print("  %3d  %d  %s  %-20s %s" % (r.number, r.size, flags, r.name, r.description))
+                    flags = "cmd" if r.command else "ro" if r.readonly else "rw"
+                    print("  %3d  %d  %-3s  %-20s %s" % (r.number, r.size, flags, r.name, r.description))
                     if r.values:
                         for k, v in sorted(r.values.items()):
                             print("               %d = %s" % (k, v))

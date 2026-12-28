@@ -183,3 +183,61 @@ def test_dht_values_only_count_with_a_good_status():
     regs[7] = 2  # the sensor doesn't answer
     run(1000)
     assert dht.temperature is None and dht.humidity is None
+
+
+def probes(monkeypatch, settings=None):
+    monkeypatch.setattr(Cog, "COMMAND_DELAY_S", 0)
+    cog = make_cog("G-DST-01", 0, settings=settings or {"interval": 20})
+    ctl, sim, run = rig([cog], [0xDE07])
+    run(300)
+    assert ctl.status(0) == "online"
+    return cog, sim, run
+
+
+def forgets(sim):
+    return [data[0] for (_, reg, data) in sim.writes if reg == 6]
+
+
+def test_command_is_sent_once_and_not_after_a_reset(monkeypatch):
+    cog, sim, run = probes(monkeypatch)
+    cog.set("forget", 255)
+    assert cog.pending()
+    run(50)
+    assert forgets(sim) == [255] and not cog.pending()
+    sim.writes.clear()
+    sim.brownout(0)
+    run(5000)
+    assert forgets(sim) == []
+    assert sim.cogs[0].registers[5] == 20  # the setting did come back
+    assert "forget" not in cog.settings()
+
+
+def test_same_command_can_be_given_again(monkeypatch):
+    cog, sim, run = probes(monkeypatch)
+    for _ in range(2):
+        cog.set("forget", 3)
+        run(50)
+    assert forgets(sim) == [3, 3]
+
+
+def test_command_waits_after_a_restart_and_is_dropped_by_a_reset(monkeypatch):
+    cog, sim, run = probes(monkeypatch)
+    monkeypatch.setattr(Cog, "COMMAND_DELAY_S", 3600)
+    cog.set("forget", 255)
+    run(100)
+    assert forgets(sim) == [] and cog.pending()
+    sim.brownout(0)
+    run(5000)
+    monkeypatch.setattr(Cog, "COMMAND_DELAY_S", 0)
+    run(100)
+    assert forgets(sim) == [] and not cog.pending()
+
+
+def test_command_is_no_setting_and_needs_a_cog(monkeypatch):
+    with pytest.raises(ValueError, match="is a command"):
+        make_cog("G-DST-01", 0, settings={"forget": 255})
+    cog, sim, run = probes(monkeypatch)
+    assert [r.name for r in cog.map.settings()] == ["interval"]
+    cog.detach()
+    with pytest.raises(IOError, match="can't take a command"):
+        cog.set("forget", 1)

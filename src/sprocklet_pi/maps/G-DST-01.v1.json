@@ -1,0 +1,320 @@
+{
+    "id": 56839,
+    "version": 1,
+    "registers": [
+        {
+            "name": "interval",
+            "number": 5,"size": 1,
+            "readonly": false,
+            "description": "Seconds between readings",
+            "value_range": {
+                "min": 2,
+                "max": 255
+            }
+        },
+        {
+            "name": "forget",
+            "number": 6,"size": 1,
+            "readonly": false,
+            "command": true,
+            "description": "1-8 forgets that probe, 255 forgets all; 0 again when done",
+            "value_any": true
+        },
+        {
+            "name": "read_count",
+            "number": 7,"size": 1,
+            "readonly": true,
+            "description": "Goes up with every good reading of any probe; wraps from 255 to 0",
+            "value_any": true
+        },
+        {
+            "name": "status_1",
+            "number": 8,"size": 1,
+            "readonly": true,
+            "description": "Probe 1: result of the last readings; an error is only shown after 3 failures in a row",
+            "values": {
+                "0": "No probe, or no reading yet",
+                "1": "The temperature is valid",
+                "2": "The probe doesn't answer",
+                "3": "The probe's data is wrong"
+            }
+        },
+        {
+            "name": "status_2",
+            "number": 9,"size": 1,
+            "readonly": true,
+            "description": "Probe 2: result of the last readings; an error is only shown after 3 failures in a row",
+            "values": {
+                "0": "No probe, or no reading yet",
+                "1": "The temperature is valid",
+                "2": "The probe doesn't answer",
+                "3": "The probe's data is wrong"
+            }
+        },
+        {
+            "name": "status_3",
+            "number": 10,"size": 1,
+            "readonly": true,
+            "description": "Probe 3: result of the last readings; an error is only shown after 3 failures in a row",
+            "values": {
+                "0": "No probe, or no reading yet",
+                "1": "The temperature is valid",
+                "2": "The probe doesn't answer",
+                "3": "The probe's data is wrong"
+            }
+        },
+        {
+            "name": "status_4",
+            "number": 11,"size": 1,
+            "readonly": true,
+            "description": "Probe 4: result of the last readings; an error is only shown after 3 failures in a row",
+            "values": {
+                "0": "No probe, or no reading yet",
+                "1": "The temperature is valid",
+                "2": "The probe doesn't answer",
+                "3": "The probe's data is wrong"
+            }
+        },
+        {
+            "name": "status_5",
+            "number": 12,"size": 1,
+            "readonly": true,
+            "description": "Probe 5: result of the last readings; an error is only shown after 3 failures in a row",
+            "values": {
+                "0": "No probe, or no reading yet",
+                "1": "The temperature is valid",
+                "2": "The probe doesn't answer",
+                "3": "The probe's data is wrong"
+            }
+        },
+        {
+            "name": "status_6",
+            "number": 13,"size": 1,
+            "readonly": true,
+            "description": "Probe 6: result of the last readings; an error is only shown after 3 failures in a row",
+            "values": {
+                "0": "No probe, or no reading yet",
+                "1": "The temperature is valid",
+                "2": "The probe doesn't answer",
+                "3": "The probe's data is wrong"
+            }
+        },
+        {
+            "name": "status_7",
+            "number": 14,"size": 1,
+            "readonly": true,
+            "description": "Probe 7: result of the last readings; an error is only shown after 3 failures in a row",
+            "values": {
+                "0": "No probe, or no reading yet",
+                "1": "The temperature is valid",
+                "2": "The probe doesn't answer",
+                "3": "The probe's data is wrong"
+            }
+        },
+        {
+            "name": "status_8",
+            "number": 15,"size": 1,
+            "readonly": true,
+            "description": "Probe 8: result of the last readings; an error is only shown after 3 failures in a row",
+            "values": {
+                "0": "No probe, or no reading yet",
+                "1": "The temperature is valid",
+                "2": "The probe doesn't answer",
+                "3": "The probe's data is wrong"
+            }
+        },
+        {
+            "name": "temperature_1",
+            "number": 16,"size": 2,
+            "signed": true,
+            "readonly": true,
+            "description": "Probe 1: last good temperature in 0.01 degrees Celsius",
+            "value_any": true
+        },
+        {
+            "name": "temperature_2",
+            "number": 18,"size": 2,
+            "signed": true,
+            "readonly": true,
+            "description": "Probe 2: last good temperature in 0.01 degrees Celsius",
+            "value_any": true
+        },
+        {
+            "name": "temperature_3",
+            "number": 20,"size": 2,
+            "signed": true,
+            "readonly": true,
+            "description": "Probe 3: last good temperature in 0.01 degrees Celsius",
+            "value_any": true
+        },
+        {
+            "name": "temperature_4",
+            "number": 22,"size": 2,
+            "signed": true,
+            "readonly": true,
+            "description": "Probe 4: last good temperature in 0.01 degrees Celsius",
+            "value_any": true
+        },
+        {
+            "name": "temperature_5",
+            "number": 24,"size": 2,
+            "signed": true,
+            "readonly": true,
+            "description": "Probe 5: last good temperature in 0.01 degrees Celsius",
+            "value_any": true
+        },
+        {
+            "name": "temperature_6",
+            "number": 26,"size": 2,
+            "signed": true,
+            "readonly": true,
+            "description": "Probe 6: last good temperature in 0.01 degrees Celsius",
+            "value_any": true
+        },
+        {
+            "name": "temperature_7",
+            "number": 28,"size": 2,
+            "signed": true,
+            "readonly": true,
+            "description": "Probe 7: last good temperature in 0.01 degrees Celsius",
+            "value_any": true
+        },
+        {
+            "name": "temperature_8",
+            "number": 30,"size": 2,
+            "signed": true,
+            "readonly": true,
+            "description": "Probe 8: last good temperature in 0.01 degrees Celsius",
+            "value_any": true
+        },
+        {
+            "name": "id_high_1",
+            "number": 32,"size": 4,
+            "readonly": true,
+            "description": "Probe 1: upper half of the 64-bit ID (checksum and serial number); 0 = no probe",
+            "value_any": true
+        },
+        {
+            "name": "id_low_1",
+            "number": 36,"size": 4,
+            "readonly": true,
+            "description": "Probe 1: lower half of the 64-bit ID (serial number and family code)",
+            "value_any": true
+        },
+        {
+            "name": "id_high_2",
+            "number": 40,"size": 4,
+            "readonly": true,
+            "description": "Probe 2: upper half of the 64-bit ID (checksum and serial number); 0 = no probe",
+            "value_any": true
+        },
+        {
+            "name": "id_low_2",
+            "number": 44,"size": 4,
+            "readonly": true,
+            "description": "Probe 2: lower half of the 64-bit ID (serial number and family code)",
+            "value_any": true
+        },
+        {
+            "name": "id_high_3",
+            "number": 48,"size": 4,
+            "readonly": true,
+            "description": "Probe 3: upper half of the 64-bit ID (checksum and serial number); 0 = no probe",
+            "value_any": true
+        },
+        {
+            "name": "id_low_3",
+            "number": 52,"size": 4,
+            "readonly": true,
+            "description": "Probe 3: lower half of the 64-bit ID (serial number and family code)",
+            "value_any": true
+        },
+        {
+            "name": "id_high_4",
+            "number": 56,"size": 4,
+            "readonly": true,
+            "description": "Probe 4: upper half of the 64-bit ID (checksum and serial number); 0 = no probe",
+            "value_any": true
+        },
+        {
+            "name": "id_low_4",
+            "number": 60,"size": 4,
+            "readonly": true,
+            "description": "Probe 4: lower half of the 64-bit ID (serial number and family code)",
+            "value_any": true
+        },
+        {
+            "name": "id_high_5",
+            "number": 64,"size": 4,
+            "readonly": true,
+            "description": "Probe 5: upper half of the 64-bit ID (checksum and serial number); 0 = no probe",
+            "value_any": true
+        },
+        {
+            "name": "id_low_5",
+            "number": 68,"size": 4,
+            "readonly": true,
+            "description": "Probe 5: lower half of the 64-bit ID (serial number and family code)",
+            "value_any": true
+        },
+        {
+            "name": "id_high_6",
+            "number": 72,"size": 4,
+            "readonly": true,
+            "description": "Probe 6: upper half of the 64-bit ID (checksum and serial number); 0 = no probe",
+            "value_any": true
+        },
+        {
+            "name": "id_low_6",
+            "number": 76,"size": 4,
+            "readonly": true,
+            "description": "Probe 6: lower half of the 64-bit ID (serial number and family code)",
+            "value_any": true
+        },
+        {
+            "name": "id_high_7",
+            "number": 80,"size": 4,
+            "readonly": true,
+            "description": "Probe 7: upper half of the 64-bit ID (checksum and serial number); 0 = no probe",
+            "value_any": true
+        },
+        {
+            "name": "id_low_7",
+            "number": 84,"size": 4,
+            "readonly": true,
+            "description": "Probe 7: lower half of the 64-bit ID (serial number and family code)",
+            "value_any": true
+        },
+        {
+            "name": "id_high_8",
+            "number": 88,"size": 4,
+            "readonly": true,
+            "description": "Probe 8: upper half of the 64-bit ID (checksum and serial number); 0 = no probe",
+            "value_any": true
+        },
+        {
+            "name": "id_low_8",
+            "number": 92,"size": 4,
+            "readonly": true,
+            "description": "Probe 8: lower half of the 64-bit ID (serial number and family code)",
+            "value_any": true
+        },
+        {
+            "name": "device_id",
+            "number": 0,
+            "size": 2,
+            "readonly": true,
+            "description": "the ID of the device type",
+            "value_any": true
+        },
+        {
+            "name": "device_version",
+            "number": 2,
+            "size": 2,
+            "readonly": true,
+            "description": "the version of the device's firmware",
+            "value_any": true
+        }
+    ]
+}
+

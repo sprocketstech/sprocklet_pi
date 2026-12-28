@@ -10,7 +10,8 @@ from __future__ import annotations
 
 import logging
 import threading
-from typing import Any, Callable, Dict, Iterator, List, Optional, Sequence, Union
+import time
+from typing import Any, Callable, Dict, Iterator, List, Optional, Sequence, Tuple, Union
 
 from .registers import Register, RegisterMap, Registry, default_registry
 
@@ -126,6 +127,7 @@ class Cog(Sprocklet):
 
     settings: register name -> value (a number, or one of the register's named values). They are sent when
     the cog is addressed, again whenever it resets, and whenever they change.
+    Command registers (e.g. forget on G-DST-01) are not settings: set() sends them once, and never again.
     """
 
     #: Settings that turn the cog's load off, written instead of the settings while the cog is held after
@@ -137,6 +139,9 @@ class Cog(Sprocklet):
     WATCH: Sequence[str] = ()
     #: Registers of more than one byte that the cog may change while they are read, but not again soon after.
     REREAD: Sequence[str] = ()
+    #: Commands wait until the cog has had its address for this long: G-DST-01 ignores them for 5 s by its own
+    #: clock, which may be 10 % slow.
+    COMMAND_DELAY_S = 6.0
 
     def __init__(self, position: int, board: str, name: Optional[str] = None,
                  settings: Optional[Dict[str, Any]] = None, registry: Optional[Registry] = None):
@@ -151,6 +156,8 @@ class Cog(Sprocklet):
         self._values: Dict[str, int] = {}  # last values read by poll()
         self._listeners: List[Listener] = []
         self._release_requested = False
+        self._commands: List[Tuple[str, int]] = []  # waiting to be sent, in order
+        self._restored_at = 0.0
         for k, v in (settings or {}).items():
             self.set(k, v)
 
@@ -167,11 +174,17 @@ class Cog(Sprocklet):
     # ---- settings -------------------------------------------------------------------------------------
 
     def set(self, name: str, value: Any) -> None:
-        """Change a setting. It reaches the cog from the controller's thread."""
+        """Change a setting, or give a command. It reaches the cog from the controller's thread.
+
+        A command is sent once. If the cog resets first, it is dropped. Raises IOError if the cog can't take
+        one now."""
         reg = self.map.register(name)
         if reg.readonly or reg.header:
             raise ValueError("%s: %s is read-only" % (self.board, name))
         number = reg.encode(value)
+        if reg.command:
+            self._command(name, number)
+            return
         with self._lock:
             dv = self._settings.get(name)
             if dv is None:
@@ -181,6 +194,32 @@ class Cog(Sprocklet):
                 changed = dv.set(number)
             if changed and self.held:
                 self._release_requested = True  # the user changed something: try again
+
+    def _command(self, name: str, number: int) -> None:
+        if self.port is None:
+            raise ValueError("%s: %s is a command, not a setting; send it with set() while the chain runs"
+                             % (self.board, name))
+        with self._lock:
+            if not self.writable:
+                raise IOError("%s (position %d) can't take a command now" % (self.name, self.position))
+            if (name, number) not in self._commands:
+                self._commands.append((name, number))
+
+    def _drop_commands(self) -> None:
+        with self._lock:
+            for name, number in self._commands:
+                log.warning("%s (position %d) reset: %s = %d was not sent", self.name, self.position, name, number)
+            self._commands.clear()
+
+    def _send_commands(self) -> None:
+        if time.monotonic() - self._restored_at < self.COMMAND_DELAY_S:
+            return
+        while self._commands:
+            name, number = self._commands[0]
+            reg = self.map.get(name)
+            if reg is not None and not self._write(reg, number):
+                return  # try again, unless the chain finds that the cog has reset
+            self._commands.pop(0)
 
     def setting(self, name: str) -> Optional[int]:
         with self._lock:
@@ -194,7 +233,7 @@ class Cog(Sprocklet):
     def pending(self) -> bool:
         """Something is waiting to be sent."""
         with self._lock:
-            return self._release_requested or any(v.dirty for v in self._settings.values())
+            return self._release_requested or bool(self._commands) or any(v.dirty for v in self._settings.values())
 
     def take_release_request(self) -> bool:
         with self._lock:
@@ -269,6 +308,7 @@ class Cog(Sprocklet):
         with self._lock:
             for name in self._order():
                 self._publish(name)
+            self._send_commands()
 
     def _polled(self) -> Iterator[Register]:
         """The registers to poll. Each is read before the next one is asked for."""
@@ -299,11 +339,17 @@ class Cog(Sprocklet):
 
     def _on_restore(self) -> None:
         with self._lock:
+            self._drop_commands()  # meant for the cog as it was before
+            self._restored_at = time.monotonic()
             for dv in self._settings.values():
                 dv.dirty = True
         self.sync()
 
+    def _on_detach(self) -> None:
+        self._drop_commands()
+
     def _on_load_off(self) -> None:
+        self._drop_commands()
         for name, value in self.LOAD_OFF.items():
             reg = self.map.get(name)
             if reg is not None:

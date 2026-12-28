@@ -118,6 +118,9 @@ Its `temperature` and `humidity` registers are in tenths. In Python, `DHT01(...)
 Settings are register names from the cog's map (`sprocklet maps <BOARD>`). They are sent when a cog is
 addressed, again whenever it resets, and whenever they change. `sprocklet run` logs faults and every change of
 a status register, such as `sw_click_count` (1, 2, 3 = single, double, triple press) and `sw_press_dur`.
+Registers marked `cmd` in `sprocklet maps`, such as `forget` on G-DST-01, are commands: they can't be in the
+configuration and are never sent again after a reset. Give one with `sprocklet set`, or `cog.set()` in Python.
+G-DST-01 ignores commands for the first 5 s after it gets its address; `cog.set()` waits for that, `sprocklet set` doesn't.
 `examples/sprocklet.service` runs it under systemd.
 
 ## Python

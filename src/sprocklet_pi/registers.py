@@ -29,6 +29,7 @@ class Register:
     minimum: Optional[int] = None
     maximum: Optional[int] = None
     signed: bool = False
+    command: bool = False  # writing it does something once; it is not a setting
 
     @property
     def header(self) -> bool:
@@ -102,7 +103,7 @@ class RegisterMap:
                 values={int(k): v for k, v in values.items()} if values else None,
                 minimum=int(rng["min"]) if "min" in rng else None,
                 maximum=int(rng["max"]) if "max" in rng else None,
-                signed=bool(r.get("signed")))
+                signed=bool(r.get("signed")), command=bool(r.get("command")))
         return cls(board=board, device_id=int(data["id"]), version=int(data["version"]), registers=regs)
 
     def register(self, name: str) -> Register:
@@ -119,8 +120,9 @@ class RegisterMap:
         return [r.name for r in sorted(self.registers.values(), key=lambda r: r.number)]
 
     def settings(self) -> List[Register]:
-        """Registers a host may write, in register order."""
-        return [r for r in sorted(self.registers.values(), key=lambda r: r.number) if not r.readonly and not r.header]
+        """Registers that hold a setting, in register order."""
+        return [r for r in sorted(self.registers.values(), key=lambda r: r.number)
+                if not r.readonly and not r.header and not r.command]
 
     def status(self) -> List[Register]:
         """Read-only registers the cog updates, in register order."""
