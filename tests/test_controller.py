@@ -2,7 +2,7 @@
 import pytest
 from sim import Clock, SimChain
 
-from sprocklet_pi import DHT01, GPIO01, LED5V, LEDWS, Controller, make_cog
+from sprocklet_pi import DHT01, GPIO01, LED5V, LEDWS, RLY01, Controller, make_cog
 from sprocklet_pi.cog import Cog
 
 
@@ -163,6 +163,51 @@ def test_gpio_analog_read_that_changes_midway_is_repeated():
     sim.read = read
     assert io.read("io1_analog") == 0x00FF
     assert reads == [(13, 2), (13, 1), (13, 2), (13, 1)]
+
+
+def test_relay_settings_before_relays_and_keepalive():
+    relay = make_cog("G-RLY-01", 0, settings={"relay_1": 1, "host_timeout": 30, "interlock": 5})
+    assert isinstance(relay, RLY01)
+    ctl, sim, run = rig([relay], [0xDE08])
+    run(300)
+    assert [reg for (_, reg, _) in sim.writes if reg != 0xFF][:3] == [5, 6, 7]
+    sim.writes.clear()
+    run(2000)
+    assert sim.writes and {(reg, data) for (_, reg, data) in sim.writes} == {(6, b"\x1e")}
+
+
+def test_relay_that_the_cog_switched_off_is_not_restored():
+    relay = RLY01(0, settings={"relay_1": 1})
+    ctl, sim, run = rig([relay], [0xDE08])
+    run(1000)
+    assert sim.cogs[0].registers[7] == 1
+    sim.cogs[0].registers[7] = 0  # interlock or timeout
+    run(1000)
+    assert relay.setting("relay_1") == 0
+    sim.writes.clear()
+    relay.attach(relay.address, held=False)
+    assert (7, b"\0") in [(reg, data) for (_, reg, data) in sim.writes]
+
+
+def test_relay_pulse_is_sent_once():
+    relay = RLY01(0)
+    ctl, sim, run = rig([relay], [0xDE08])
+    run(300)
+    sim.writes.clear()
+    relay.set("pulse_2", 5)
+    run(1000)
+    assert [(reg, data) for (_, reg, data) in sim.writes] == [(10, b"\x05")]
+    with pytest.raises(ValueError):
+        make_cog("G-RLY-01", 0, settings={"pulse_1": 5})
+
+
+def test_relay_load_off():
+    relay = RLY01(0, settings={"relay_1": 1, "relay_2": 1})
+    ctl, sim, run = rig([relay], [0xDE08])
+    run(300)
+    sim.writes.clear()
+    relay.attach(relay.address, held=True)
+    assert [(reg, data) for (_, reg, data) in sim.writes] == [(7, b"\0"), (8, b"\0")]
 
 
 def test_dht_values_only_count_with_a_good_status():

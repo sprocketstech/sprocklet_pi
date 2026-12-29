@@ -1,0 +1,81 @@
+{
+    "id": 56840,
+    "version": 1,
+    "registers": [
+        {
+            "name": "interlock",
+            "number": 5,"size": 1,
+            "readonly": false,
+            "description": "0=the relays are independent; otherwise only one can be on, and the other waits this long after it goes off, in 0.1 s",
+            "value_any": true
+        },
+        {
+            "name": "host_timeout",
+            "number": 6,"size": 1,
+            "readonly": false,
+            "description": "Switch both relays off after this many seconds without a register write; 0=never",
+            "value_any": true
+        },
+        {
+            "name": "relay_1",
+            "number": 7,"size": 1,
+            "readonly": false,
+            "description": "Relay 1: 0=off, anything else=on",
+            "value_any": true
+        },
+        {
+            "name": "relay_2",
+            "number": 8,"size": 1,
+            "readonly": false,
+            "description": "Relay 2: 0=off, anything else=on",
+            "value_any": true
+        },
+        {
+            "name": "pulse_1",
+            "number": 9,"size": 1,
+            "readonly": false,
+            "command": true,
+            "description": "Switch relay 1 on for this long and then off, in 0.1 s; reads 0 again once accepted",
+            "value_any": true
+        },
+        {
+            "name": "pulse_2",
+            "number": 10,"size": 1,
+            "readonly": false,
+            "command": true,
+            "description": "Switch relay 2 on for this long and then off, in 0.1 s; reads 0 again once accepted",
+            "value_any": true
+        },
+        {
+            "name": "state_1",
+            "number": 11,"size": 1,
+            "readonly": true,
+            "description": "What output 1 does now: 1=conducting (relay on)",
+            "value_any": true
+        },
+        {
+            "name": "state_2",
+            "number": 12,"size": 1,
+            "readonly": true,
+            "description": "What output 2 does now: 1=conducting (relay on)",
+            "value_any": true
+        },
+        {
+            "name": "device_id",
+            "number": 0,
+            "size": 2,
+            "readonly": true,
+            "description": "the ID of the device type",
+            "value_any": true
+        },
+        {
+            "name": "device_version",
+            "number": 2,
+            "size": 2,
+            "readonly": true,
+            "description": "the version of the device's firmware",
+            "value_any": true
+        }
+    ]
+}
+

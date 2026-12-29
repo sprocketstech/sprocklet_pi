@@ -1,7 +1,7 @@
 """Cogs with more behaviour than their register map gives. Any other board works as a plain Cog.
 
 Mirrors the ESPHome components in esphome-sprocklets/components/sprocklet_led5v, sprocklet_ledws,
-sprocklet_gpio and sprocklet_dht.
+sprocklet_gpio, sprocklet_dht and sprocklet_relay.
 """
 from __future__ import annotations
 
@@ -174,8 +174,34 @@ class DHT01(Cog):
         return self._measured("humidity")
 
 
+class RLY01(Cog):
+    """G-RLY-01: two isolated outputs for the inputs of a relay board. Low voltage only, not for mains.
+
+    relay_1 and relay_2 are settings. pulse_1 and pulse_2 are commands, in 0.1 s: set("pulse_1", 5).
+    """
+
+    BOARD = "G-RLY-01"
+    LOAD_OFF = {"relay_1": 0, "relay_2": 0}
+    # No relay before the interlock and the timeout are in place.
+    FIRST = ("interlock", "host_timeout")
+    # The interlock, the timeout and a pulse switch relays off on the cog itself.
+    WATCH = ("relay_1", "relay_2")
+    COMMAND_DELAY_S = 0.0
+
+    def __init__(self, position: int, name: Optional[str] = None, settings: Optional[Dict[str, Any]] = None,
+                 registry: Optional[Registry] = None):
+        super().__init__(position, self.BOARD, name, settings, registry)
+
+    def poll(self) -> None:
+        super().poll()
+        reg = self.map.get("host_timeout")
+        seconds = self.setting("host_timeout")
+        if reg is not None and seconds and self.writable and not self.bus_failed:
+            self._write(reg, seconds)  # any write tells the cog that we're still here
+
+
 BOARD_CLASSES: Dict[str, Type[Cog]] = {LED5V.BOARD: LED5V, LEDWS.BOARD: LEDWS, GPIO01.BOARD: GPIO01,
-                                         DHT01.BOARD: DHT01}
+                                         DHT01.BOARD: DHT01, RLY01.BOARD: RLY01}
 
 
 def make_cog(board: str, position: int, name: Optional[str] = None, settings: Optional[Dict[str, Any]] = None,

@@ -115,6 +115,18 @@ A `G-DHT-01` with a DHT11:
 Its `temperature` and `humidity` registers are in tenths. In Python, `DHT01(...).temperature` and `.humidity` give °C and
 %, or `None` without a good reading.
 
+A `G-RLY-01` with an interlocked pair of relays. Low voltage only: switching mains voltage with it is neither supported nor recommended.
+
+```yaml
+  - board: G-RLY-01
+    settings:
+      interlock: 5         # never both on, and 0.5 s between them
+      host_timeout: 30     # both off after 30 s without the Pi
+      relay_1: 0           # off at the start; cog.set("relay_1", 1) switches it on
+```
+
+`cog.set("pulse_1", 5)` switches relay 1 on for 0.5 s. Both relays go off whenever the chain is reset, also by `sprocklet scan`.
+
 Settings are register names from the cog's map (`sprocklet maps <BOARD>`). They are sent when a cog is
 addressed, again whenever it resets, and whenever they change. `sprocklet run` logs faults and every change of
 a status register, such as `sw_click_count` (1, 2, 3 = single, double, triple press) and `sw_press_dur`.
@@ -143,7 +155,7 @@ with Controller([porch, shelf]) as ctl:
 - `Controller` runs the chain in a background thread. `set()`, `on()`, `show()` and the rest only record what to
   send, so call them from any thread.
 - Any board with a register map works as a plain `Cog(position, "G-XXX", name, settings)`. `make_cog()` picks
-  `LED5V`, `LEDWS`, `GPIO01`, `DHT01` or `Cog` by board name.
+  `LED5V`, `LEDWS`, `GPIO01`, `DHT01`, `RLY01` or `Cog` by board name.
 - `ctl.health()` gives the fault report of `protocol/i2c.md#fault-reporting`: `fault` (a cog is offline, the
   wrong device, an unsupported version, or held with its load off after a reset loop), `unstable` (resets in the
   last hour reached `reset_threshold`), `resets_last_hour`, and `detail` such as `cog 2: offline`.
